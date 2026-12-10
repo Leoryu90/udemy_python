@@ -5,16 +5,27 @@ direction = input("Type 'encode' to encrypt, type 'decode' to decrypt:\n").lower
 text = input("Type your message:\n").lower()
 shift = int(input("Type the shift number:\n"))
 
-def encrypt(text_input, shift_input, direction_state):
+def encrypt(text_input, shift_input):
     change_text = ""
 
-    if direction_state == "encode":
-        for st in text_input:
-            change_text += alphabet[(alphabet.index(st) + shift_input) % 26]
-    elif direction_state == "decode":
-        for st in text_input:
-            change_text += alphabet[(alphabet.index(st) - shift_input) % 26]
+    for st in text_input:
+        shifted_position = alphabet.index(st) + shift_input
+        shifted_position %= len(alphabet)
+        change_text += alphabet[shifted_position]
 
     print(change_text)
 
-encrypt(text_input=text, shift_input=shift, direction_state=direction)
+def decrypt(text_input, shift_input):
+    change_text = ""
+
+    for st in text_input:
+        shifted_position = alphabet.index(st) - shift_input
+        shifted_position %= len(alphabet)
+        change_text += alphabet[shifted_position]
+
+    print(change_text)
+
+if direction == "encode":
+    encrypt(text_input=text, shift_input=shift)
+elif direction == "decode":
+    decrypt(text_input=text, shift_input=shift)
