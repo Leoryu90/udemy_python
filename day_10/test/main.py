@@ -4,7 +4,6 @@ from func import add, subtract, multiply, divide
 FIRST_NUMBER = "What's the first number?: "
 PICK_OPERATION = "+\n-\n*\n/\nPick an operation: "
 NEXT_NUMBER = "What's the next number?: "
-CONTINUE = "Type 'y' to continue calculating with {}, or type 'n' to start a new calculation: "
 
 operations = {
     "+": add,
@@ -28,7 +27,7 @@ while True:
 
         print(f"{first_num} {operation} {next_num} = {result}")
 
-        choice = input(CONTINUE.format(result))
+        choice = input(f"Type 'y' to continue calculating with {result}, or type 'n' to start a new calculation: ")
         if choice == "y":
             first_num = result
         else:
