@@ -1,4 +1,7 @@
 import random
+from art import logo
+
+print(logo)
 
 # 게임 시작
 print("Welcome to the Number Guessing Game!")
@@ -14,16 +17,16 @@ Difficulty = input("Choose a difficulty. Type 'easy' or 'hard': ")
 
 if Difficulty == "easy":
     attempts = 10
+    print(f"You have {attempts} attempts remaining to guess the number.")
 elif Difficulty == "hard":
     attempts = 5
+    print(f"You have {attempts} attempts remaining to guess the number.")
 else:
     print("Invalid difficulty level. Please choose 'easy' or 'hard'.")
     exit()
 
 
 while attempts > 0:
-    # 남은 기회 안내
-    print(f"You have {attempts} attempts remaining to guess the number.")
 
     # 숫자 입력
     guess = int(input("Make a guess: "))
