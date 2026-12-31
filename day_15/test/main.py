@@ -39,7 +39,19 @@ def check_resources():
     print(f"Money: {money}$")
 
 def make_coffee(choice):
-    if 
+    ingredients = MENU[choice]["ingredients"]
+
+    for name, amount in ingredients.items():
+        resources[name] -= amount
+
+def check_enough(choice):
+    ingredients = MENU[choice]["ingredients"]
+    
+    for name, amount in ingredients.items():
+        if resources[name] < amount:
+            print(f"Sorry, there is not enough {name}.")
+            return False
+    return True
 
 state = True
 
@@ -48,8 +60,11 @@ while state:
 
     if choice == "off":
         state = False
-
-    if choice == "report":
+    elif choice == "report":
         check_resources()
         continue
-
+    elif choice in MENU:
+        if check_enough(choice):
+            make_coffee(choice)
+    else:
+        print("Invalid choice. Please select espresso, latte, or cappuccino.")
